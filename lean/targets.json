@@ -28,11 +28,11 @@
         "authors": [
           "Teng Zhang"
         ],
-        "locator": "arXiv:2601.07286v1, §5, Conjecture 5.5 (printed and PDF p. 8). The matrices Q_k and R_k are defined on p. 6, and weak majorization is defined in §1 (p. 1).",
+        "locator": "arXiv:2601.07286v1, §5, Conjecture 5.5 (printed and PDF p. 8). The matrices $Q_k$ and $R_k$ are defined on p. 6, and weak majorization is defined in §1 (p. 1).",
         "path": "README.md",
         "prior_credit": "Teng Zhang posed Conjecture 5.5 in arXiv:2601.07286v1 and proved the cubic and quartic comparisons in Theorems 3.2 and 4.3. TrureTuring contributors refuted the full conjecture in D5.S3.Quantum.Matrix.TaylorMajorization.Result.result at commit 60e05b8f00446405fcf3d4251896a4c004852ef7.",
-        "revision": "4d075d4dc84a240bf0c76f3eb502e5bb0fa1be99",
-        "sha256": "428bf42263658099d640b962b5d1997e1aadb1abfa7aa26a871c646bad26b216"
+        "revision": "00f43da5bd49317becfb5e124f074db0943daa2d",
+        "sha256": "00af41fc3e5b2a7c5a0df95952719dc0f9139bea542b653cd0b3b3706236c3e7"
       },
       "state": "preparing",
       "target_digest": "b20430a8357211fa79aa880d58d3f86c894e4f298d2d9e078e978d17abc72ea4"
