@@ -24,6 +24,30 @@
           "value": "猜想询问三次和四次系数的谱不等式能否推广到任意厄米输入的所有更高阶系数。由 Fan–Hoffman 不等式，若猜想成立，则可推出问题 1.1 的高阶奇异值比较。"
         }
       },
+      "review": {
+        "boundary_cases": "Order five and rank n are included. The extra Lean case r = 0 compares two empty sums. Scalar pairs in dimension one commute and satisfy equality. The comparison uses the same spectral order for odd and even matrix powers.",
+        "correspondence": {
+          "conclusion": "For each prefix rank, the sum of the largest eigenvalues of the matrix power of A+B is at most the corresponding sum for R. At full rank the requirement is a trace inequality.",
+          "correspondence": "Matrix indices in Fin n represent the rows and columns. The Hermitian sum and power give the left spectral input, and the Hermitian part gives the right input. Eigenvalue index i below r implements mathematical ranks one through r.",
+          "definitions": "Section 1 defines nonincreasing spectra and weak majorization by initial sums. The abstract and §5 define H and the ordered binomial coefficient Q. Section 2 defines the Hermitian part used for R.",
+          "hypotheses": "The target ranges over positive integer dimensions and pairs of complex Hermitian square matrices, permitting negative eigenvalues and noncommuting inputs. The order is any integer k at least five.",
+          "reviewer": "site-review-3IweCnmSnsADP8W6j4pCH1wa6apxMwFRb10bez6Q-I0",
+          "scope": "This registration covers the full Hermitian Conjecture 5.5. Problem 1.1 on page 3 compares the same left side to singular values of Q and has a separate higher-order question.",
+          "source_statement": "Teng Zhang states Conjecture 5.5 in §5 on printed and PDF page 8 of arXiv:2601.07286v1. It asks for weak majorization by the Hermitian part for every order at least five."
+        },
+        "dependencies": "The frozen target imports Mathlib for matrices, conjugate transpose, finsets and the nonincreasing Hermitian eigenvalue enumeration. The separate existing refutation is cited at its fixed TrureTuring revision.",
+        "domains": "Dimensions, orders and prefix lengths use natural numbers. The lower bounds express the positive dimension and order range of the paper, matrix entries are complex and the ordered eigenvalues are real.",
+        "evidence": {
+          "audit_sha256": "6820f343ed08d839e40683ec5500f198a1bbbd885b412044ee6d048e48e42c09",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0558173f9d4425d6bc16f2e221dfffa3583c619174c967391d1a7d6127f40641"
+        },
+        "nonvacuity": "Two zero Hermitian matrices in dimension one at order five satisfy the assumptions. Noncommuting Hermitian pairs in dimension two are also admitted, including the shifted Pauli pair in the fixed TrureTuring declaration.",
+        "preparer": "site-publication-00f43da5bd49317becfb5e124f074db0943daa2d",
+        "reviewer": "site-review-3IweCnmSnsADP8W6j4pCH1wa6apxMwFRb10bez6Q-I0",
+        "source_sha256": "00af41fc3e5b2a7c5a0df95952719dc0f9139bea542b653cd0b3b3706236c3e7",
+        "target_digest": "b20430a8357211fa79aa880d58d3f86c894e4f298d2d9e078e978d17abc72ea4"
+      },
       "source": {
         "authors": [
           "Teng Zhang"
@@ -34,7 +58,7 @@
         "revision": "00f43da5bd49317becfb5e124f074db0943daa2d",
         "sha256": "00af41fc3e5b2a7c5a0df95952719dc0f9139bea542b653cd0b3b3706236c3e7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b20430a8357211fa79aa880d58d3f86c894e4f298d2d9e078e978d17abc72ea4"
     }
   }

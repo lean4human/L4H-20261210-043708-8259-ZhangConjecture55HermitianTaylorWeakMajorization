@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 1$ and $k\\ge 5$ be integers. Let $A,B\\in\\mathbb{C}^{n\\times n}$ satisfy $A=A^*$ and $B=B^*$, where $M^*$ denotes the conjugate transpose of $M$.",
+      "id": "hermitian-inputs",
+      "lean_fragment": "  ∀ (n : ℕ), 1 ≤ n → ∀ (A B : Matrix (Fin n) (Fin n) ℂ),\n    ∀ (hA : A.IsHermitian) (hB : B.IsHermitian) (k : ℕ), 5 ≤ k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nH=A+B,\\qquad\nQ_k=\\sum_{p=0}^k\\binom{k}{p}A^pB^{k-p},\\qquad\nR_k=\\frac{Q_k+Q_k^*}{2}.\n$$\n\nThe matrices $H^k$ and $Q_k$ are $k!$ times the coefficients of $t^k$ in $e^{(A+B)t}$ and $e^{At}e^{Bt}$, respectively.",
+      "id": "taylor-coefficients",
+      "lean_fragment": "noncomputable def zhangTaylorQ {n : ℕ} (A B : Matrix (Fin n) (Fin n) ℂ)\n    (k : ℕ) : Matrix (Fin n) (Fin n) ℂ :=\n  ∑ p ∈ Finset.range (k + 1), (k.choose p : ℂ) • (A ^ p * B ^ (k - p))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "R_k=\\frac{Q_k+Q_k^*}{2}.",
+      "id": "hermitian-part",
+      "lean_fragment": "noncomputable def zhangTaylorR {n : ℕ} (A B : Matrix (Fin n) (Fin n) ℂ)\n    (k : ℕ) : Matrix (Fin n) (Fin n) ℂ :=\n  (2 : ℂ)⁻¹ • (zhangTaylorQ A B k + (zhangTaylorQ A B k)ᴴ)\n\ntheorem zhangTaylorR_isHermitian {n : ℕ} (A B : Matrix (Fin n) (Fin n) ℂ)\n    (k : ℕ) : (zhangTaylorR A B k).IsHermitian := by\n  change (zhangTaylorR A B k)ᴴ = zhangTaylorR A B k\n  have hhalf : star ((2 : ℂ)⁻¹) = (2 : ℂ)⁻¹ := by simp\n  simp only [zhangTaylorR, Matrix.conjTranspose_smul, Matrix.conjTranspose_add,\n    Matrix.conjTranspose_conjTranspose, hhalf, add_comm]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a Hermitian matrix $M$, write $\\lambda_1(M)\\ge\\cdots\\ge\\lambda_n(M)$ for its eigenvalues counted with multiplicity.\n\nDoes the weak majorization $\\lambda(H^k)\\prec_w\\lambda(R_k)$ hold for every choice of $n,k,A,B$ satisfying the hypotheses? That is, do we always have\n\n$$\n\\sum_{j=1}^{r}\\lambda_j(H^k)\\le \\sum_{j=1}^{r}\\lambda_j(R_k)\n\\qquad (r=1,\\ldots,n).\n$$",
+      "id": "spectral-comparison",
+      "lean_fragment": "def zhangTaylorWeakMaj {n : ℕ} {M N : Matrix (Fin n) (Fin n) ℂ}\n    (hM : M.IsHermitian) (hN : N.IsHermitian) : Prop :=\n  ∀ r : ℕ, r ≤ n →\n    (∑ i ∈ Finset.univ.filter (fun i : Fin (Fintype.card (Fin n)) => i.val < r),\n      hM.eigenvalues₀ i) ≤\n    ∑ i ∈ Finset.univ.filter (fun i : Fin (Fintype.card (Fin n)) => i.val < r),\n      hN.eigenvalues₀ i\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 1 ≤ n → ∀ (A B : Matrix (Fin n) (Fin n) ℂ),\n    ∀ (hA : A.IsHermitian) (hB : B.IsHermitian) (k : ℕ), 5 ≤ k →\n      zhangTaylorWeakMaj ((hA.add hB).pow k) (zhangTaylorR_isHermitian A B k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-00f43da5bd49317becfb5e124f074db0943daa2d",
+  "reading": {
+    "en": {
+      "contribution": "Conjecture 5.5 asks if the cubic and quartic Hermitian comparisons extend to every order at least five. The fixed TrureTuring result refutes that universal assertion with a full-rank trace comparison at order five.",
+      "credit": "Teng Zhang posed Conjecture 5.5 in arXiv:2601.07286v1 and proved the cubic and quartic comparisons in Theorems 3.2 and 4.3. TrureTuring contributors refuted the full conjecture in D5.S3.Quantum.Matrix.TaylorMajorization.Result.result at commit 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+      "motivation": "The matrix exponential and the product of the two matrix exponentials have matching first-order coefficients. The paper studies how far spectral comparisons extend to higher Taylor coefficients.",
+      "statement": "For Hermitian inputs $A$ and $B$, set\n\n$$\nH=A+B,\\qquad\nQ_k=\\sum_{p=0}^k\\binom{k}{p}A^pB^{k-p},\\qquad\nR_k=\\frac{Q_k+Q_k^*}{2}.\n$$\n\nThe matrices $H^k$ and $Q_k$ are $k!$ times the coefficients of $t^k$ in $e^{(A+B)t}$ and $e^{At}e^{Bt}$, respectively. For a Hermitian matrix $M$, write $\\lambda_1(M)\\ge\\cdots\\ge\\lambda_n(M)$ for its eigenvalues counted with multiplicity.\n\nDoes the weak majorization $\\lambda(H^k)\\prec_w\\lambda(R_k)$ hold for every choice of $n,k,A,B$ satisfying the hypotheses? That is, do we always have\n\n$$\n\\sum_{j=1}^{r}\\lambda_j(H^k)\\le \\sum_{j=1}^{r}\\lambda_j(R_k)\n\\qquad (r=1,\\ldots,n).\n$$",
+      "title": "Zhang’s Conjecture 5.5 on weak majorization of Hermitian Taylor coefficients"
+    },
+    "zh": {
+      "contribution": "猜想 5.5 询问三次和四次系数的厄米谱比较能否延伸至所有五阶及以上的系数。固定的 TrureTuring 声明在五阶给出了违反全秩迹不等式的例子。",
+      "credit": "Teng Zhang 在 arXiv:2601.07286v1 提出猜想 5.5，并在定理 3.2 和 4.3 证明三次和四次系数的比较。TrureTuring 贡献者在提交 60e05b8f00446405fcf3d4251896a4c004852ef7 的 D5.S3.Quantum.Matrix.TaylorMajorization.Result.result 中给出完整猜想的形式化否证。",
+      "motivation": "矩阵指数与两个矩阵指数的乘积在一阶系数上一致。论文考察两者的泰勒系数在更高阶时能否保持谱比较。",
+      "statement": "对厄米矩阵 $A$ 和 $B$，令\n\n$$\nH=A+B,\\qquad\nQ_k=\\sum_{p=0}^k\\binom{k}{p}A^pB^{k-p},\\qquad\nR_k=\\frac{Q_k+Q_k^*}{2}.\n$$\n\n矩阵 $H^k$ 和 $Q_k$ 分别等于 $e^{(A+B)t}$ 和 $e^{At}e^{Bt}$ 展开式中 $t^k$ 的系数乘以 $k!$。对任一厄米矩阵 $M$，将它的特征值按非增序排列为 $\\lambda_1(M)\\ge\\cdots\\ge\\lambda_n(M)$，并计入重数。\n\n对所有满足假设的 $n,k,A,B$，弱主序关系 $\\lambda(H^k)\\prec_w\\lambda(R_k)$ 是否总成立？亦即，下列每个部分和不等式是否总成立？\n\n$$\n\\sum_{j=1}^{r}\\lambda_j(H^k)\\le \\sum_{j=1}^{r}\\lambda_j(R_k)\n\\qquad (r=1,\\ldots,n).\n$$",
+      "title": "Zhang 猜想 5.5：厄米矩阵泰勒系数的弱主序"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-043708-8259-ZhangConjecture55HermitianTaylorWeakMajorization",
+  "review_scope": {
+    "boundary_cases": "Order five and rank n are included. The extra Lean case r = 0 compares two empty sums. Scalar pairs in dimension one commute and satisfy equality. The comparison uses the same spectral order for odd and even matrix powers.",
+    "correspondence": {
+      "conclusion": "For each prefix rank, the sum of the largest eigenvalues of the matrix power of A+B is at most the corresponding sum for R. At full rank the requirement is a trace inequality.",
+      "correspondence": "Matrix indices in Fin n represent the rows and columns. The Hermitian sum and power give the left spectral input, and the Hermitian part gives the right input. Eigenvalue index i below r implements mathematical ranks one through r.",
+      "definitions": "Section 1 defines nonincreasing spectra and weak majorization by initial sums. The abstract and §5 define H and the ordered binomial coefficient Q. Section 2 defines the Hermitian part used for R.",
+      "hypotheses": "The target ranges over positive integer dimensions and pairs of complex Hermitian square matrices, permitting negative eigenvalues and noncommuting inputs. The order is any integer k at least five.",
+      "reviewer": "site-review-3IweCnmSnsADP8W6j4pCH1wa6apxMwFRb10bez6Q-I0",
+      "scope": "This registration covers the full Hermitian Conjecture 5.5. Problem 1.1 on page 3 compares the same left side to singular values of Q and has a separate higher-order question.",
+      "source_statement": "Teng Zhang states Conjecture 5.5 in §5 on printed and PDF page 8 of arXiv:2601.07286v1. It asks for weak majorization by the Hermitian part for every order at least five."
+    },
+    "dependencies": "The frozen target imports Mathlib for matrices, conjugate transpose, finsets and the nonincreasing Hermitian eigenvalue enumeration. The separate existing refutation is cited at its fixed TrureTuring revision.",
+    "domains": "Dimensions, orders and prefix lengths use natural numbers. The lower bounds express the positive dimension and order range of the paper, matrix entries are complex and the ordered eigenvalues are real.",
+    "nonvacuity": "Two zero Hermitian matrices in dimension one at order five satisfy the assumptions. Noncommuting Hermitian pairs in dimension two are also admitted, including the shifted Pauli pair in the fixed TrureTuring declaration.",
+    "preparer": "site-publication-00f43da5bd49317becfb5e124f074db0943daa2d",
+    "reviewer": "site-review-3IweCnmSnsADP8W6j4pCH1wa6apxMwFRb10bez6Q-I0",
+    "source_sha256": "00af41fc3e5b2a7c5a0df95952719dc0f9139bea542b653cd0b3b3706236c3e7",
+    "target_digest": "b20430a8357211fa79aa880d58d3f86c894e4f298d2d9e078e978d17abc72ea4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Teng Zhang"
+    ],
+    "locator": "arXiv:2601.07286v1, §5, Conjecture 5.5 (printed and PDF p. 8). The matrices $Q_k$ and $R_k$ are defined on p. 6, and weak majorization is defined in §1 (p. 1).",
+    "path": "README.md",
+    "prior_credit": "Teng Zhang posed Conjecture 5.5 in arXiv:2601.07286v1 and proved the cubic and quartic comparisons in Theorems 3.2 and 4.3. TrureTuring contributors refuted the full conjecture in D5.S3.Quantum.Matrix.TaylorMajorization.Result.result at commit 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+    "revision": "00f43da5bd49317becfb5e124f074db0943daa2d",
+    "sha256": "00af41fc3e5b2a7c5a0df95952719dc0f9139bea542b653cd0b3b3706236c3e7"
+  },
+  "source_digest": "00af41fc3e5b2a7c5a0df95952719dc0f9139bea542b653cd0b3b3706236c3e7",
+  "sources": {
+    "README.md": {
+      "sha256": "00af41fc3e5b2a7c5a0df95952719dc0f9139bea542b653cd0b3b3706236c3e7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Matrix\n\nnoncomputable def zhangTaylorQ {n : ℕ} (A B : Matrix (Fin n) (Fin n) ℂ)\n    (k : ℕ) : Matrix (Fin n) (Fin n) ℂ :=\n  ∑ p ∈ Finset.range (k + 1), (k.choose p : ℂ) • (A ^ p * B ^ (k - p))\n\nnoncomputable def zhangTaylorR {n : ℕ} (A B : Matrix (Fin n) (Fin n) ℂ)\n    (k : ℕ) : Matrix (Fin n) (Fin n) ℂ :=\n  (2 : ℂ)⁻¹ • (zhangTaylorQ A B k + (zhangTaylorQ A B k)ᴴ)\n\ntheorem zhangTaylorR_isHermitian {n : ℕ} (A B : Matrix (Fin n) (Fin n) ℂ)\n    (k : ℕ) : (zhangTaylorR A B k).IsHermitian := by\n  change (zhangTaylorR A B k)ᴴ = zhangTaylorR A B k\n  have hhalf : star ((2 : ℂ)⁻¹) = (2 : ℂ)⁻¹ := by simp\n  simp only [zhangTaylorR, Matrix.conjTranspose_smul, Matrix.conjTranspose_add,\n    Matrix.conjTranspose_conjTranspose, hhalf, add_comm]\n\ndef zhangTaylorWeakMaj {n : ℕ} {M N : Matrix (Fin n) (Fin n) ℂ}\n    (hM : M.IsHermitian) (hN : N.IsHermitian) : Prop :=\n  ∀ r : ℕ, r ≤ n →\n    (∑ i ∈ Finset.univ.filter (fun i : Fin (Fintype.card (Fin n)) => i.val < r),\n      hM.eigenvalues₀ i) ≤\n    ∑ i ∈ Finset.univ.filter (fun i : Fin (Fintype.card (Fin n)) => i.val < r),\n      hN.eigenvalues₀ i\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 1 ≤ n → ∀ (A B : Matrix (Fin n) (Fin n) ℂ),\n    ∀ (hA : A.IsHermitian) (hB : B.IsHermitian) (k : ℕ), 5 ≤ k →\n      zhangTaylorWeakMaj ((hA.add hB).pow k) (zhangTaylorR_isHermitian A B k)\n",
+    "state": "preparing",
+    "target_digest": "b20430a8357211fa79aa880d58d3f86c894e4f298d2d9e078e978d17abc72ea4"
+  },
+  "target_id": "proposition"
+}
