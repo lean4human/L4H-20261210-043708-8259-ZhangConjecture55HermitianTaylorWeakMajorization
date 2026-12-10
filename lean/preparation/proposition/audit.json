@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one and order five are both included. Dimension zero is excluded by the dimension bound and orders below five are excluded by the order bound.",
+      "clause": "hermitian-inputs",
+      "conclusion": "For every admissible tuple the conclusion compares the spectrum of the kth power of the Hermitian sum with that of the corresponding Hermitian Taylor coefficient.",
+      "definitions": "The index type Fin n has exactly n elements, so Matrix (Fin n) (Fin n) ℂ is a complex n by n matrix. Matrix.IsHermitian expresses equality with the conjugate transpose.",
+      "dependencies": "Mathlib supplies matrices over Fin n and the predicate Matrix.IsHermitian. Addition and powers of a Hermitian matrix provide the first Hermitian spectral input.",
+      "hypotheses": "The implications 1 ≤ n and 5 ≤ k impose exactly the displayed lower bounds, and the two independent Hermitian hypotheses admit arbitrary complex Hermitian inputs.",
+      "nonvacuity": "For n = 1 and k = 5 the two zero matrices are an admissible pair. The dimension and order bounds and both Hermitian assumptions hold simultaneously.",
+      "quantifiers": "Lean universally binds a natural dimension n and a natural order k, as well as each matrix of that dimension and the Hermitian proofs for both inputs.",
+      "scope_and_credit": "The unrestricted Hermitian hypotheses come from Zhang’s Conjecture 5.5 on page 8, with the complex matrix space from §1. The original v1 conjecture has Teng Zhang as proposer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At p = 0 the A power is the identity and at p = k the B power is the identity. Every index satisfies p ≤ k so natural subtraction gives the intended exponent.",
+      "clause": "taylor-coefficients",
+      "conclusion": "The ordered binomial sum yields Q_k. The final target uses the kth power of A+B for H^k. The anchored source identifies these matrices as k! times the respective coefficients of t^k in the single exponential and the ordered product of exponentials.",
+      "definitions": "Finset.range (k + 1) implements the closed summation range. Nat.choose supplies the binomial weight and the product keeps A to the left of B. The final target supplies H through hA.add hB.",
+      "dependencies": "The coefficient uses Mathlib finite set sums, Nat.choose cast into the complex scalars and multiplication and exponentiation in the complex matrix ring.",
+      "hypotheses": "The sum is defined for complex matrices of the same size. The target applies it to the positive-dimensional Hermitian pair with k at least five.",
+      "nonvacuity": "The range contains both endpoints at the minimum order five. The coefficients and the ordered powers are defined for every matrix pair admitted by the target.",
+      "quantifiers": "For each dimension and matrix pair the formula for the kth coefficient sums over all natural p from zero through k, including both endpoints.",
+      "scope_and_credit": "The ordered coefficient expansion is stated in Zhang’s abstract and in §§1 and 5. This clause uses the coefficient itself and the later spectral clause compares its Hermitian part.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same formula applies to singular Q and to Hermitian Q. In the latter case it returns Q itself, including the scalar case for Hermitian inputs.",
+      "clause": "hermitian-part",
+      "conclusion": "The right-hand matrix is R_k and zhangTaylorR_isHermitian gives a Hermitian witness for its ordered eigenvalue list in the final comparison.",
+      "definitions": "The scalar (2 : ℂ)⁻¹ multiplies the sum of Q and its conjugate transpose. This formula equals Re Q in the matrix sense defined in §2 of the paper.",
+      "dependencies": "The witness uses Mathlib conjugate transpose identities for scalar multiplication, addition and double conjugate transpose, together with the real scalar half.",
+      "hypotheses": "The matrix dimensions agree for addition and transpose. The scalar one half is real, so its complex conjugate is itself and the symmetrization is Hermitian.",
+      "nonvacuity": "For admissible matrices at order five the conjugate transpose and division by two are always defined, including when both input matrices are zero.",
+      "quantifiers": "For every order and each pair of complex matrices of the same dimensions, the definition forms the Hermitian part of that pair’s Q coefficient.",
+      "scope_and_credit": "Zhang defines the Hermitian part on page 3 and specifies R_k as Re Q_k on page 6. The right-hand matrix in Conjecture 5.5 on page 8 uses that definition at every permitted order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The extra rank zero compares two empty sums. Rank n compares full eigenvalue sums and hence traces, with the same weak inequality as at all intermediate ranks.",
+      "clause": "spectral-comparison",
+      "conclusion": "The sum of the largest r eigenvalues of (A+B)^k is on the left of ≤, and the corresponding sum for R_k is on the right, matching the direction of the paper.",
+      "definitions": "Each eigenvalues₀ list is in nonincreasing order, with multiplicity. Index i.val < r selects the first r entries in a zero-based list of cardinality n.",
+      "dependencies": "This clause uses the nonincreasing Mathlib Hermitian eigenvalue enumeration and finite sums filtered by the initial index. The separate refutation uses the full sum trace identity upstream.",
+      "hypotheses": "The Hermitian witness for (A+B)^k is supplied by addition and power and the witness for R is supplied by symmetrization. Both spectra therefore index real eigenvalues.",
+      "nonvacuity": "The prefix set is nonempty at rank one in every admissible dimension. The full-rank comparison at dimension two and order five is the instance tested by the fixed refutation.",
+      "quantifiers": "For each positive dimension, pair of Hermitian inputs and order at least five, Lean quantifies over every natural r bounded above by n, covering each positive rank in the source.",
+      "scope_and_credit": "The weak comparison is Zhang’s Conjecture 5.5. The separate Problem 1.1 uses singular values of Q. TrureTuring’s refutation is recorded as a later solution to the conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0558173f9d4425d6bc16f2e221dfffa3583c619174c967391d1a7d6127f40641",
+  "repository": "lean4human/L4H-20261210-043708-8259-ZhangConjecture55HermitianTaylorWeakMajorization",
+  "reviewer_operation": "site-review-3IweCnmSnsADP8W6j4pCH1wa6apxMwFRb10bez6Q-I0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen English and Chinese statements and the accepted assumptions in both languages cover Conjecture 5.5 of arXiv:2601.07286v1 on page 8. The inputs are arbitrary complex Hermitian matrices in positive dimension and the order is any integer at least five. The original ordered binomial coefficient and its Hermitian part are defined on page 6, and the nonincreasing eigenvalue prefix comparison is defined on page 1. Lean includes all positive ranks and the empty prefix, which compares two zero sums. The full-rank inequality compares traces. The frozen attribution credits Teng Zhang with the conjecture and the cubic and quartic comparisons in Theorems 3.2 and 4.3. It credits the subsequent full refutation to the TrureTuring contributors at D5.S3.Quantum.Matrix.TaylorMajorization.Result.result on commit 60e05b8f00446405fcf3d4251896a4c004852ef7. Problem 1.1 separately compares to singular values of Q, and Remark 5.6 locates a sufficient-condition question about a commutator decomposition.",
+  "source_digest": "00af41fc3e5b2a7c5a0df95952719dc0f9139bea542b653cd0b3b3706236c3e7",
+  "target_id": "proposition"
+}
