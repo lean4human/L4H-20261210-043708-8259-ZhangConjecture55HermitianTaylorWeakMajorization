@@ -31,11 +31,11 @@ Let $n\ge 1$ and $k\ge 5$ be integers. Let $A,B\in\mathbb{C}^{n\times n}$ satisf
 
 Authors: Teng Zhang
 
-Location: arXiv:2601.07286v1, §5, Conjecture 5.5 (printed and PDF p. 8). The matrices Q_k and R_k are defined on p. 6, and weak majorization is defined in §1 (p. 1).
+Location: arXiv:2601.07286v1, §5, Conjecture 5.5 (printed and PDF p. 8). The matrices $Q_k$ and $R_k$ are defined on p. 6, and weak majorization is defined in §1 (p. 1).
 
 Teng Zhang posed Conjecture 5.5 in arXiv:2601.07286v1 and proved the cubic and quartic comparisons in Theorems 3.2 and 4.3. TrureTuring contributors refuted the full conjecture in D5.S3.Quantum.Matrix.TaylorMajorization.Result.result at commit 60e05b8f00446405fcf3d4251896a4c004852ef7.
 
-Previous manuscript commit: `bd601a76d38f5688badf9292211ec3fd05038bb3`
+Previous manuscript commit: `4d075d4dc84a240bf0c76f3eb502e5bb0fa1be99`
 
 ## 中文题面
 
