@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-043708-8259-ZhangConjecture55HermitianTaylorWeakMajorization",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For Hermitian inputs $A$ and $B$, set\n\n$$\nH=A+B,\\qquad\nQ_k=\\sum_{p=0}^k\\binom{k}{p}A^pB^{k-p},\\qquad\nR_k=\\frac{Q_k+Q_k^*}{2}.\n$$\n\nThe matrices $H^k$ and $Q_k$ are $k!$ times the coefficients of $t^k$ in $e^{(A+B)t}$ and $e^{At}e^{Bt}$, respectively. For a Hermitian matrix $M$, write $\\lambda_1(M)\\ge\\cdots\\ge\\lambda_n(M)$ for its eigenvalues counted with multiplicity.\n\nDoes the weak majorization $\\lambda(H^k)\\prec_w\\lambda(R_k)$ hold for every choice of $n,k,A,B$ satisfying the hypotheses? That is, do we always have\n\n$$\n\\sum_{j=1}^{r}\\lambda_j(H^k)\\le \\sum_{j=1}^{r}\\lambda_j(R_k)\n\\qquad (r=1,\\ldots,n).\n$$",
+          "title": "Zhang’s Conjecture 5.5 on weak majorization of Hermitian Taylor coefficients",
+          "value": "The conjecture asks whether the cubic and quartic spectral inequalities extend to every higher order for arbitrary Hermitian inputs. By the Fan–Hoffman inequality, an affirmative answer would imply the higher-order singular-value comparison in Problem 1.1."
+        },
+        "zh": {
+          "statement": "对厄米矩阵 $A$ 和 $B$，令\n\n$$\nH=A+B,\\qquad\nQ_k=\\sum_{p=0}^k\\binom{k}{p}A^pB^{k-p},\\qquad\nR_k=\\frac{Q_k+Q_k^*}{2}.\n$$\n\n矩阵 $H^k$ 和 $Q_k$ 分别等于 $e^{(A+B)t}$ 和 $e^{At}e^{Bt}$ 展开式中 $t^k$ 的系数乘以 $k!$。对任一厄米矩阵 $M$，将它的特征值按非增序排列为 $\\lambda_1(M)\\ge\\cdots\\ge\\lambda_n(M)$，并计入重数。\n\n对所有满足假设的 $n,k,A,B$，弱主序关系 $\\lambda(H^k)\\prec_w\\lambda(R_k)$ 是否总成立？亦即，下列每个部分和不等式是否总成立？\n\n$$\n\\sum_{j=1}^{r}\\lambda_j(H^k)\\le \\sum_{j=1}^{r}\\lambda_j(R_k)\n\\qquad (r=1,\\ldots,n).\n$$",
+          "title": "Zhang 猜想 5.5：厄米矩阵泰勒系数的弱主序",
+          "value": "猜想询问三次和四次系数的谱不等式能否推广到任意厄米输入的所有更高阶系数。由 Fan–Hoffman 不等式，若猜想成立，则可推出问题 1.1 的高阶奇异值比较。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Teng Zhang"
+        ],
+        "locator": "arXiv:2601.07286v1, §5, Conjecture 5.5 (printed and PDF p. 8). The matrices Q_k and R_k are defined on p. 6, and weak majorization is defined in §1 (p. 1).",
+        "path": "README.md",
+        "prior_credit": "Teng Zhang posed Conjecture 5.5 in arXiv:2601.07286v1 and proved the cubic and quartic comparisons in Theorems 3.2 and 4.3. TrureTuring contributors refuted the full conjecture in D5.S3.Quantum.Matrix.TaylorMajorization.Result.result at commit 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+        "revision": "bd601a76d38f5688badf9292211ec3fd05038bb3",
+        "sha256": "658d41bf761c657f540ddedcea6a326094297d5ae0421ab64c52ee5e8088245a"
+      },
+      "state": "preparing",
+      "target_digest": "b20430a8357211fa79aa880d58d3f86c894e4f298d2d9e078e978d17abc72ea4"
+    }
+  }
 }
